@@ -1,6 +1,8 @@
 # Vision-AutonoSearch
 
-Code for **Vision-AutonoSearch: Learning to Investigate Images**. A policy learns Visual Autonomous
+[![ICLR 2027](https://img.shields.io/badge/ICLR%202027-Accepted-brightgreen.svg)](https://openreview.net/forum?id=59uNH95GLP)
+
+Official code for **Vision-AutonoSearch: Learning to Investigate Images** (**ICLR 2027**). A policy learns Visual Autonomous
 Investigation (VAI): given only an image, it decides what to investigate, searches with real tools, and
 writes an evidence-grounded explanation. It is trained jointly with search-enabled VQA, using GRPO and the
 **Evidence-Constrained Comparative Reward (ECCR)**.
@@ -182,9 +184,10 @@ The code is released under the MIT License (`LICENSE`).
 ## Citation
 
 ```bibtex
-@article{wang2026visionautonosearch,
-  title   = {Vision-AutonoSearch: Learning to Investigate Images},
-  author  = {Weihang Wang and Kainan Tu and Run Yang and Boheng Sheng and Yuchen He and Jielei Zhang and Jiahao Liu},
-  year    = {2026}
+@inproceedings{wang2027visionautonosearch,
+  title     = {Vision-AutonoSearch: Learning to Investigate Images},
+  author    = {Weihang Wang and Kainan Tu and Run Yang and Boheng Sheng and Yuchen He and Jielei Zhang and Jiahao Liu},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }
 ```
