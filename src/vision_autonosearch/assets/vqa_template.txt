@@ -1,0 +1,4 @@
+Answer the following question using the supplied image. Preserve the requested answer choices, units, dates, and list constraints. Lead with the direct answer; use the available tools when needed.
+
+Question:
+{question}

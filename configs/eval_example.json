@@ -1,0 +1,14 @@
+{
+  "policy": {
+    "model": {"base_url": "http://localhost:8000/v1", "model": "Vision-AutonoSearch-9B", "api_key_env": null,
+              "seed": null, "max_attempts": 3, "timeout_seconds": 600},
+    "sampling": {"temperature": 0.6, "top_p": 0.95, "max_tokens": 8192}
+  },
+  "environment": {"target": "vision_autonosearch.env.http:HTTPToolEnvironment", "url": "http://localhost:18997"},
+  "judge": {"base_url": "https://judge-host/v1", "model": "judge-model", "api_key_env": "VAS_JUDGE_API_KEY",
+            "temperature": 0.0, "max_tokens": 4096, "extra_body": {"thinking": {"type": "disabled"}}},
+  "budget": {"model_calls": 32, "tool_calls": 60, "max_parallel_calls": 4, "reserved_calls": 3,
+             "context_tokens": 131072, "context_reserve": 16384, "output_tokens": 32768, "output_reserve": 8192,
+             "per_turn_tokens": 8192},
+  "concurrency": 16
+}

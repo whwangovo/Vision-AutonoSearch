@@ -1,0 +1,94 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "text_search",
+      "description": "Search the configured evidence corpus for a text query. Returns ranked source references and snippets. Results are leads and may be incomplete or incorrect; use visit when the needed support is absent from the snippet.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "visual_search",
+      "description": "Search for evidence visually related to the original image or a region. Use image='img_1'. Coordinates are [x1,y1,x2,y2] normalized to 0–1 relative to the original image, with x1<x2 and y1<y2; never pixels or 0–1000. Similarity alone does not prove identity. Returns source references and observations, not a guaranteed match.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "enum": [
+              "img_1"
+            ]
+          },
+          "region": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "full",
+                  "center",
+                  "top_half",
+                  "bottom_half",
+                  "left_half",
+                  "right_half"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            ]
+          }
+        },
+        "required": [
+          "image"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "visit",
+      "description": "Read a returned visit_url for a goal; returns generated summary, verbatim evidence, coverage and limitations. No cursor. Offline URLs resolve only in the frozen corpus.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "url",
+          "goal"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

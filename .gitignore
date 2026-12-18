@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.DS_Store
+/outputs/
+/runs/
+/build/
+/dist/
+*.egg-info/
+train.jsonl
+dev.jsonl
+
+# Local research provenance; not published
+/PROVENANCE.md

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vision-autonosearch"
+version = "0.1.0"
+description = "Agentic RL for visual autonomous investigation with Evidence-Constrained Comparative Reward (ECCR)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31", "jsonschema>=4.20"]
+
+[project.optional-dependencies]
+# The versions the training stack was run with (Python 3.11.11, CUDA 13.0). requirements/train-lock.txt pins
+# every package; veRL comes from the third_party/verl submodule; flash-attn and causal-conv1d are built from
+# source (docs/environment.md).
+train = [
+  "torch==2.11.0",
+  "vllm==0.24.0",
+  "transformers==5.5.3",
+  "flashinfer-python==0.6.12",
+  "flash-attn==2.8.3",
+  "flash-linear-attention==0.5.2",
+  "causal-conv1d==1.6.2.post1",
+  "ray[default]==2.57.0",
+  "qwen-vl-utils==0.0.14",
+  "hydra-core==1.3.5",
+  "omegaconf==2.3.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vision_autonosearch = ["assets/*", "reward/prompts/*.txt", "env/prompts/*.txt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
